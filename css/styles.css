@@ -306,3 +306,153 @@ button {
     overflow: hidden;
   }
 }
+
+/* =========================================================
+   Sections (shared by all sections)
+   ========================================================= */
+.section-sand {
+  background: var(--color-sand);
+}
+
+.text-accent {
+  color: var(--color-accent);
+}
+
+/* =========================================================
+   Intro
+   ========================================================= */
+.intro {
+  position: relative; /* place the scroll hint at the bottom */
+  display: flex;
+  align-items: center; /* centers the content vertically */
+  min-height: calc(100vh - 76px); /* full screen minus the header */
+  min-height: calc(
+    100svh - 76px
+  ); /* better on phones (ignores the browser bar) */
+  padding-block: 96px;
+  text-align: center;
+}
+
+.intro-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.intro-hello {
+  font-size: 1.375rem;
+  font-weight: 500;
+}
+
+.intro-title {
+  max-width: 900px;
+  font-size: clamp(2rem, 4vw, 3rem); /* 32px on phones, up to 48px */
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.intro-text {
+  max-width: 560px; /* short lines are easier to read */
+  font-size: 1.0625rem;
+  color: var(--color-muted);
+}
+
+/* ---------- Scroll hint ---------- */
+.scroll-cue {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%); /* exact horizontal center */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+/* The outline of a mouse */
+.scroll-cue-mouse {
+  display: flex;
+  justify-content: center;
+  width: 24px;
+  height: 38px;
+  padding-top: 7px;
+  border: 2px solid var(--color-ink);
+  border-radius: 12px;
+}
+
+/* The small dot that moves down inside the mouse */
+.scroll-cue-dot {
+  width: 4px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  animation: scroll-dot 1.6s ease-in-out infinite;
+}
+
+.scroll-cue-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.scroll-cue:hover .scroll-cue-mouse {
+  border-color: var(--color-accent);
+}
+
+/* Dot moves down and fades out, then starts again */
+@keyframes scroll-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+/* ---------- Typing effect ---------- */
+/* Both texts sit in the same spot, one on top of the other */
+.typing {
+  display: inline-grid;
+}
+
+.typing-ghost,
+.typing-text {
+  grid-area: 1 / 1;
+}
+
+/* Invisible (also the colored name inside it),
+   but keeps the space so nothing jumps while typing */
+.typing-ghost,
+.typing-ghost * {
+  color: transparent;
+}
+
+/* Blinking cursor after the typed text */
+.typing-text::after {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  margin-left: 4px;
+  vertical-align: -0.1em;
+  background: var(--color-accent);
+  animation: cursor-blink 1s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
