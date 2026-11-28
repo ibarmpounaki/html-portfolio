@@ -100,3 +100,35 @@ if (reduceMotion) {
 
   setTimeout(() => typePart(0), 500); // short pause before typing starts
 }
+
+// =========================================================
+// Selected projects: build one block per project from data.js
+// =========================================================
+const projectList = document.querySelector("#project-list");
+
+// Small play icon for video links
+const playIcon = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg>`;
+
+projects.forEach((project) => {
+  projectList.innerHTML += `
+    <article class="project">
+      <div class="project-image">
+        <!-- If the image is missing, it is removed and a placeholder shows instead -->
+        <img src="${project.image}" alt="${project.imageAlt}" loading="lazy" onerror="this.remove()">
+      </div>
+
+      <div class="project-info">
+        <p class="project-type">${project.type}</p>
+        <h3 class="project-title">${project.title}</h3>
+        <p class="project-tech">${project.tech}</p>
+        <p class="project-description">${project.description}</p>
+
+        <a class="btn btn-accent project-link" href="${project.linkUrl}" target="_blank" rel="noopener">
+          ${project.isVideo ? playIcon : ""}
+          ${project.linkText}
+          <span class="visually-hidden">: ${project.title} (opens in a new tab)</span>
+        </a>
+      </div>
+    </article>
+  `;
+});
