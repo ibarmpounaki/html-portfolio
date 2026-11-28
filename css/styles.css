@@ -124,3 +124,185 @@ button {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
 }
+
+/* =========================================================
+   Buttons
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px; /* big enough to tap on a phone */
+  padding: 0 22px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-dark {
+  background: var(--color-ink);
+  color: var(--color-cream);
+}
+
+.btn-dark:hover {
+  background: var(--color-accent);
+}
+
+.btn-accent {
+  background: var(--color-accent);
+  color: var(--color-white);
+}
+
+.btn-accent:hover {
+  background: var(--color-accent-dark);
+}
+
+.btn-outline {
+  border-color: var(--color-ink);
+}
+
+.btn-outline:hover {
+  background: var(--color-ink);
+  color: var(--color-cream);
+}
+
+/* =========================================================
+   Header
+   ========================================================= */
+.site-header {
+  position: sticky; /* stays at the top while scrolling */
+  top: 0;
+  z-index: 50; /* stays above the page content */
+  background: var(--color-cream);
+  border-bottom: 1px solid transparent;
+}
+
+/* JavaScript adds this class when the page is scrolled */
+.site-header.is-scrolled {
+  border-bottom-color: var(--color-line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+}
+
+.logo {
+  font-size: 2.8rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.logo-dot {
+  color: var(--color-accent);
+}
+
+/* ---------- Navigation (desktop) ---------- */
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-list {
+  display: flex;
+  gap: 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Underline on hover, and on the current section */
+.nav-list a:hover,
+.nav-list a.is-active {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* The menu button is hidden on big screens */
+.menu-toggle {
+  display: none;
+}
+
+/* ---------- Navigation (phones and small tablets) ---------- */
+@media (max-width: 860px) {
+  /* Show the menu button */
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid var(--color-line);
+    border-radius: 12px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  /* The two lines of the menu icon */
+  .menu-toggle span {
+    width: 18px;
+    height: 2px;
+    background: var(--color-ink);
+  }
+
+  /* When the menu is open, the two lines become an X */
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  /* The menu is hidden until the button is pressed */
+  .site-nav {
+    display: none;
+  }
+
+  /* Open menu: full screen, below the header */
+  .site-nav.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: fixed;
+    top: 76px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 32px var(--gutter);
+    background: var(--color-cream);
+  }
+
+  .nav-list {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .nav-list a {
+    display: block;
+    padding: 8px 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+
+  /* Stop the page behind the menu from scrolling */
+  body.menu-open {
+    overflow: hidden;
+  }
+}

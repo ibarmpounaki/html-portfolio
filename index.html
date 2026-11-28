@@ -15,11 +15,37 @@
 
     <link rel="stylesheet" href="css/styles.css" />
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <!-- Step 2: navigation -->
+      <div class="container header-inner">
+        <a class="logo" href="#top" aria-label="Ioanna Barpounaki, back to top"
+          >IB<span class="logo-dot">.</span></a
+        >
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span class="visually-hidden">Open menu</span>
+          <span class="menu-toggle-bar" aria-hidden="true"></span>
+          <span class="menu-toggle-bar" aria-hidden="true"></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="#projects">Selected Projects</a></li>
+            <li><a class="nav-link" href="#about">About</a></li>
+            <li><a class="nav-link" href="#tech-stack">Tech Stack</a></li>
+            <li><a class="nav-link" href="#publications">Publications</a></li>
+            <li><a class="nav-link" href="#skills">Skills</a></li>
+          </ul>
+          <a class="btn btn-dark nav-cta" href="#contact">Contact</a>
+        </nav>
+      </div>
     </header>
 
     <main id="main">
@@ -30,13 +56,11 @@
       <!-- Step 7: publications -->
       <!-- Step 8: skills -->
       <!-- Step 9: contact -->
-      <div class="container">
-        <h1>Portfolio coming soon</h1>
-      </div>
     </main>
 
     <footer class="site-footer">
-      <!-- Step 9: footer -->
+      <!-- Step 10: footer -->
     </footer>
+    <script src="js/main.js"></script>
   </body>
 </html>
