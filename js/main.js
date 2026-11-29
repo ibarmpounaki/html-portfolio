@@ -150,3 +150,36 @@ timeline.forEach((station) => {
     </li>
   `;
 });
+
+// =========================================================
+// Tech stack: one column per group, from data.js
+// =========================================================
+const techGroups = document.querySelector("#tech-groups");
+
+techStack.forEach((group) => {
+  // Build the list items of this group first
+  let itemsHtml = "";
+
+  group.items.forEach((item) => {
+    itemsHtml += `
+      <li class="tech-item">
+        <span class="tech-icon" aria-hidden="true">
+          <span>${item.name.charAt(0)}</span>
+          <img src="${item.icon}" alt="" loading="lazy" onerror="this.remove()">
+        </span>
+        <span>
+          <span class="tech-name">${item.name}</span>
+          <span class="tech-note">${item.note}</span>
+        </span>
+      </li>
+    `;
+  });
+
+  // Then add the whole column
+  techGroups.innerHTML += `
+    <div class="tech-group">
+      <h3 class="tech-group-title">${group.group}</h3>
+      <ul class="tech-list">${itemsHtml}</ul>
+    </div>
+  `;
+});

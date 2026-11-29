@@ -64,3 +64,81 @@ const timeline = [
     description: "[Short line about what you do now.]",
   },
 ];
+
+// Tech stack: icons come from Devicon
+// If an icon can't load, the first letter of the name shows instead.
+const iconUrl = (name) =>
+  `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${name}/${name}-original.svg`;
+
+const techStack = [
+  {
+    group: "Languages",
+    items: [
+      {
+        name: "JavaScript",
+        note: "Interactive web pages and logic",
+        icon: iconUrl("javascript"),
+      },
+      {
+        name: "HTML",
+        note: "Accessible page structure",
+        icon: iconUrl("html5"),
+      },
+      {
+        name: "CSS",
+        note: "Responsive layouts and animation",
+        icon: iconUrl("css3"),
+      },
+      {
+        name: "C#",
+        note: "Unity games and interactive apps",
+        icon: iconUrl("csharp"),
+      },
+    ],
+  },
+  {
+    group: "Frameworks & Libraries",
+    items: [
+      {
+        name: "Angular",
+        note: "Component-based web apps",
+        icon: iconUrl("angular"),
+      },
+      {
+        name: "Node.js",
+        note: "Servers and REST APIs",
+        icon: iconUrl("nodejs"),
+      },
+      {
+        name: "Bootstrap",
+        note: "Fast responsive layouts",
+        icon: iconUrl("bootstrap"),
+      },
+      {
+        name: "EJS",
+        note: "Server-rendered pages",
+        icon: "https://cdn.simpleicons.org/ejs/B4CA65",
+      },
+      {
+        name: "Unity",
+        note: "3D and interactive experiences",
+        icon: iconUrl("unity"),
+      },
+    ],
+  },
+  {
+    group: "Tools",
+    items: [
+      {
+        name: "Git",
+        note: "Version control and teamwork",
+        icon: iconUrl("git"),
+      },
+      {
+        name: "Figma",
+        note: "UI design and prototypes",
+        icon: iconUrl("figma"),
+      },
+    ],
+  },
+];

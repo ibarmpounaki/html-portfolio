@@ -743,3 +743,88 @@ button {
       0 0 8px rgba(107, 26, 36, 0.6);
   }
 }
+
+/* =========================================================
+   Tech stack
+   ========================================================= */
+/* Outlined word in a title (only the edges of the letters).
+   The letters are filled with the background color, and 8 thin shadows
+   (one in each direction) draw the outline around them. */
+.text-outline {
+  --o: 1.5px; /* outline thickness */
+  color: var(--color-cream); /* same as the section background */
+  text-shadow:
+    calc(var(--o) * -1) calc(var(--o) * -1) 0 var(--color-ink),
+    0 calc(var(--o) * -1) 0 var(--color-ink),
+    var(--o) calc(var(--o) * -1) 0 var(--color-ink),
+    calc(var(--o) * -1) 0 0 var(--color-ink),
+    var(--o) 0 0 var(--color-ink),
+    calc(var(--o) * -1) var(--o) 0 var(--color-ink),
+    0 var(--o) 0 var(--color-ink),
+    var(--o) var(--o) 0 var(--color-ink);
+}
+/* Columns: as many as fit, each at least 260px wide */
+.tech-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 40px 48px;
+  align-items: start;
+}
+
+.tech-group-title {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.tech-list {
+  padding: 0;
+  list-style: none;
+}
+
+.tech-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* The square box with the logo */
+.tech-icon {
+  position: relative;
+  flex-shrink: 0; /* never squeeze the box */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--color-white);
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
+/* The logo sits on top of the letter, so the letter only shows if the logo is missing */
+.tech-icon img {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+}
+
+.tech-icon:has(img) span {
+  visibility: hidden;
+}
+
+.tech-name {
+  display: block;
+  font-weight: 600;
+}
+
+.tech-note {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
