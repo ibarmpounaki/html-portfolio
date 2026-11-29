@@ -140,6 +140,7 @@ button {
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+  justify-content: center; /* text in the middle*/
 }
 
 .btn-dark {
@@ -848,7 +849,18 @@ button {
   align-items: start;
   padding: 32px;
   border-radius: var(--radius);
-  background: var(--color-white);
+  /* background: var(--color-white); */
+  background: var(--color-cream);
+}
+
+/* The whole card can be clicked to open the summary */
+.paper {
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+
+.paper:hover {
+  box-shadow: 0 10px 30px rgba(30, 26, 23, 0.08);
 }
 
 .paper-year {
@@ -913,8 +925,9 @@ button {
   margin-top: 4px;
   padding: 20px 24px;
   border-radius: 14px;
-  background: var(--color-cream);
+  /* background: var(--color-cream); */
   color: var(--color-muted);
+  background: var(--color-sand);
 }
 
 .paper-actions {

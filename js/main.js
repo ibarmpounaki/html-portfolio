@@ -230,18 +230,29 @@ publications.forEach((paper, index) => {
   `;
 });
 
-// Open and close the summaries
-document.querySelectorAll(".summary-toggle").forEach((button) => {
-  button.addEventListener("click", () => {
-    const summary = document.getElementById(
-      button.getAttribute("aria-controls"),
-    );
-    const isOpen = button.getAttribute("aria-expanded") === "true";
+// Open and close a paper's summary
+function toggleSummary(button) {
+  const summary = document.getElementById(button.getAttribute("aria-controls"));
+  const isOpen = button.getAttribute("aria-expanded") === "true";
 
-    summary.hidden = isOpen; // hide if open, show if closed
-    button.setAttribute("aria-expanded", !isOpen);
-    button.querySelector(".summary-label").textContent = isOpen
-      ? "Read summary"
-      : "Hide summary";
+  summary.hidden = isOpen; // hide if open, show if closed
+  button.setAttribute("aria-expanded", !isOpen);
+  button.querySelector(".summary-label").textContent = isOpen
+    ? "Read summary"
+    : "Hide summary";
+}
+
+document.querySelectorAll(".paper").forEach((card) => {
+  const button = card.querySelector(".summary-toggle");
+
+  // Clicking anywhere on the card opens or closes the summary...
+  card.addEventListener("click", (event) => {
+    // ...except on the links (they do their own thing)
+    if (event.target.closest("a")) return;
+
+    // ...and not when the user is selecting text to copy it
+    if (window.getSelection().toString() !== "") return;
+
+    toggleSummary(button);
   });
 });
