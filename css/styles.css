@@ -577,3 +577,169 @@ button {
     min-height: 200px;
   }
 }
+
+/* =========================================================
+   About me
+   ========================================================= */
+.about-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 760px;
+  margin-bottom: 64px;
+}
+
+.about-name {
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.about-text {
+  color: var(--color-muted);
+}
+
+/* ---------- Timeline: phones (a simple vertical list) ---------- */
+.timeline-line {
+  display: none; /* the curvy line is only shown on bigger screens */
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  margin: 0;
+  padding: 0 0 0 28px;
+  list-style: none;
+  border-left: 2px solid var(--color-accent); /* the vertical line */
+}
+
+.station {
+  position: relative;
+}
+
+/* The dot on the vertical line */
+.station::before {
+  content: "";
+  position: absolute;
+  left: -35px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+/* The current role (last station) gets a glowing, pulsing dot */
+.station:last-child::before {
+  animation: glow-ring 2s ease-out infinite;
+}
+
+.station-years {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.station-role {
+  margin: 4px 0;
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.station-place {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.station-description {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+/* ---------- Timeline: bigger screens (the curvy line) ---------- */
+@media (min-width: 861px) {
+  /* The box keeps the same shape as the drawing, so the text stays on the dots */
+  .timeline {
+    position: relative;
+    aspect-ratio: 960 / 420;
+  }
+
+  .timeline-line {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .timeline-list {
+    padding: 0;
+    border: none;
+  }
+
+  .station {
+    position: absolute;
+    width: 240px;
+    transform: translateX(-50%); /* center the text under its dot */
+    text-align: center;
+  }
+
+  .station::before {
+    display: none; /* the dots are drawn in the SVG */
+  }
+
+  /* Place each station next to its dot (values in % of the drawing) */
+  .station:nth-child(1) {
+    left: 14.6%;
+    top: 60%;
+  }
+  .station:nth-child(2) {
+    left: 45.8%;
+    bottom: 73%;
+  }
+  .station:nth-child(3) {
+    left: 85.4%;
+    top: 66%;
+  }
+}
+
+/* ---------- Glowing dot for the current role ---------- */
+/* Desktop: a soft glow around the dot in the SVG */
+.glow-dot {
+  filter: drop-shadow(0 0 6px rgba(107, 26, 36, 0.7));
+}
+
+/* Desktop: a ring that grows from the dot and fades away */
+.glow-pulse {
+  transform-box: fill-box; /* scale the circle from its own center */
+  transform-origin: center;
+  animation: glow-pulse 2s ease-out infinite;
+}
+
+@keyframes glow-pulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Phones: the same effect, made with a shadow around the dot */
+@keyframes glow-ring {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(107, 26, 36, 0.5),
+      0 0 8px rgba(107, 26, 36, 0.6);
+  }
+  100% {
+    box-shadow:
+      0 0 0 14px rgba(107, 26, 36, 0),
+      0 0 8px rgba(107, 26, 36, 0.6);
+  }
+}

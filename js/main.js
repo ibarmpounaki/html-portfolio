@@ -132,3 +132,21 @@ projects.forEach((project) => {
     </article>
   `;
 });
+
+// =========================================================
+// About me: text and timeline from data.js
+// =========================================================
+document.querySelector("#about-text").textContent = aboutText;
+
+const timelineList = document.querySelector("#timeline-list");
+
+timeline.forEach((station) => {
+  timelineList.innerHTML += `
+    <li class="station">
+      <p class="station-years">${station.years}</p>
+      <h4 class="station-role">${station.role}</h4>
+      <p class="station-place">${station.place}</p>
+      <p class="station-description">${station.description}</p>
+    </li>
+  `;
+});

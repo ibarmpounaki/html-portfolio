@@ -101,7 +101,79 @@
           <div class="project-list" id="project-list"></div>
         </div>
       </section>
-      <!-- Step 5: about me -->
+      <!-- ===== About me ===== -->
+      <section class="section section-sand" id="about">
+        <div class="container">
+          <h2 class="section-title"><span class="slash">/</span>About Me</h2>
+
+          <div class="about-intro">
+            <h3 class="about-name">Ioanna Barpounaki</h3>
+            <p class="about-text" id="about-text"></p>
+          </div>
+
+          <div class="timeline">
+            <!-- The curvy line: only for decoration, hidden on phones -->
+            <svg
+              class="timeline-line"
+              viewBox="80 0 960 420"
+              fill="none"
+              aria-hidden="true"
+            >
+              <!-- Past: solid line with a loop -->
+              <path
+                d="M90 130 C 122 172, 170 225, 220 225 C 360 225, 400 140, 520 140
+                     C 600 140, 640 236, 700 236 C 720 236, 736 252, 736 272
+                     C 736 292, 720 308, 700 308 C 680 308, 664 292, 664 272
+                     C 664 225, 712 196, 770 196 C 830 196, 850 250, 900 250"
+                stroke="var(--color-accent)"
+                stroke-width="1.5"
+              />
+              <!-- Future: dashed line with an arrow -->
+              <path
+                d="M914 250 C 955 250, 985 204, 1026 202"
+                stroke="var(--color-accent)"
+                stroke-width="1.5"
+                stroke-dasharray="5 6"
+              />
+              <path
+                d="M1020 195 L1030 202 L1020 209"
+                stroke="var(--color-accent)"
+                stroke-width="1.5"
+              />
+              <!-- Start ring -->
+              <circle
+                cx="90"
+                cy="130"
+                r="8"
+                stroke="var(--color-accent)"
+                stroke-width="1.5"
+              />
+              <circle cx="90" cy="130" r="3" fill="var(--color-accent)" />
+              <!-- Station dots (the last one is the cur role) -->
+              <circle cx="220" cy="225" r="6" fill="var(--color-accent)" />
+              <circle cx="520" cy="140" r="6" fill="var(--color-accent)" />
+
+              <circle
+                class="glow-pulse"
+                cx="900"
+                cy="250"
+                r="10"
+                fill="var(--color-accent)"
+              />
+              <circle
+                class="glow-dot"
+                cx="900"
+                cy="250"
+                r="7"
+                fill="var(--color-accent)"
+              />
+            </svg>
+
+            <!-- The stations are added here by JavaScript, from js/data.js -->
+            <ol class="timeline-list" id="timeline-list"></ol>
+          </div>
+        </div>
+      </section>
       <!-- Step 6: tech stack -->
       <!-- Step 7: publications -->
       <!-- Step 8: skills -->

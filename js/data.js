@@ -36,3 +36,31 @@ const projects = [
     isVideo: true,
   },
 ];
+
+const aboutText =
+  "[Three or four sentences about you: who you are, how you got into design and code, " +
+  "what you enjoy building and what you are looking for next.]";
+
+// Career timeline: oldest first. Exactly 3 stations fit the curvy line.
+const timeline = [
+  {
+    years: "2019 – 2021",
+    role: "Software Developer",
+    place: "Foundation of Research and Development",
+    description:
+      "[Short line about what you did and the impact you had in this role.]",
+  },
+  {
+    years: "2019 – 2021",
+    role: "Software Developer",
+    place: "Foundation of Research and Development",
+    description:
+      "[Short line about what you did and the impact you had in this role.]",
+  },
+  {
+    years: "2021 – Present",
+    role: "Freelancing",
+    place: "Software & UI/UX design",
+    description: "[Short line about what you do now.]",
+  },
+];
