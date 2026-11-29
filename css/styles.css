@@ -1163,3 +1163,25 @@ button {
   font-size: 0.8125rem;
   color: var(--color-muted);
 }
+
+/* =========================================================
+   Scroll animations
+   ========================================================= */
+/* JavaScript adds .reveal, then .is-visible when it appears on screen */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Current section in the menu: burgundy text as well as the underline */
+.nav-list a.is-active {
+  color: var(--color-accent);
+}

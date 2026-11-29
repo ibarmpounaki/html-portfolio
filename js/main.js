@@ -298,3 +298,66 @@ skills.forEach((group) => {
 // Footer: always show the current year
 // =========================================================
 document.querySelector("#year").textContent = new Date().getFullYear();
+
+// =========================================================
+// Scroll animations: parts of the page fade in as they appear
+// =========================================================
+// (reduceMotion was created in the typing effect part above)
+if (!reduceMotion) {
+  const revealItems = document.querySelectorAll(
+    ".section-title, .project, .about-intro, .timeline, .tech-group, .paper, .skill-row, .contact-card",
+  );
+
+  // Hide them first (CSS makes .reveal invisible and a little lower)
+  revealItems.forEach((item) => item.classList.add("reveal"));
+
+  // Watch when each one comes into the screen
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible"); // fade it in
+          revealObserver.unobserve(entry.target); // only animate once
+        }
+      });
+    },
+    { threshold: 0.15 },
+  ); // when 15% of it is visible
+
+  revealItems.forEach((item) => revealObserver.observe(item));
+}
+
+// =========================================================
+// Menu: underline the link of the section you are looking at
+// =========================================================
+const navLinks = document.querySelectorAll(".nav-list a");
+
+function setActiveLink(sectionId) {
+  navLinks.forEach((link) => {
+    const isActive = link.getAttribute("href") === "#" + sectionId;
+    link.classList.toggle("is-active", isActive);
+
+    // Tell screen readers which link matches the current section
+    if (isActive) {
+      link.setAttribute("aria-current", "true");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+}
+
+// A section counts as "current" when it crosses the middle of the screen
+const sectionObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        setActiveLink(entry.target.id); // the intro has no id, so no link is underlined there
+      }
+    });
+  },
+  { rootMargin: "-50% 0px -50% 0px" },
+);
+
+document.querySelectorAll("main section").forEach((section) => {
+  sectionObserver.observe(section);
+});
