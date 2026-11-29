@@ -949,3 +949,217 @@ button {
     flex-wrap: wrap;
   }
 }
+
+/* =========================================================
+   Skills (moving rows)
+   ========================================================= */
+.skills {
+  overflow: hidden; /* the rows are wider than the screen */
+}
+
+.skill-row {
+  padding-block: 20px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.skill-label {
+  margin-bottom: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.marquee {
+  overflow: hidden;
+}
+
+/* The long strip of words that moves */
+.marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content; /* as wide as all the words together */
+  animation: 40s linear infinite;
+}
+
+.marquee-left {
+  animation-name: move-left;
+}
+
+.marquee-right {
+  animation-name: move-right;
+}
+
+/* Stop moving while the mouse is over the row */
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Space after every word and dot. (We use margin, not gap, so both halves
+   of the strip are exactly the same width and the loop has no jump.) */
+.marquee-word,
+.marquee-dot {
+  margin-right: 32px;
+}
+
+.marquee-word {
+  font-size: clamp(2.25rem, 6vw, 4.5rem); /* 36px on phones, up to 72px */
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.marquee-dark .marquee-word {
+  color: var(--color-ink);
+}
+
+.marquee-accent .marquee-word {
+  color: var(--color-accent);
+}
+
+/* The small dot between the words */
+.marquee-dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.marquee-dark .marquee-dot {
+  color: var(--color-ink);
+}
+.marquee-accent .marquee-dot {
+  color: var(--color-accent);
+}
+
+/* Move by half the strip, then jump back to the start (you can't see the jump) */
+@keyframes move-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes move-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* ---------- The simple list under the rows ---------- */
+.skill-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px 48px;
+  margin: 40px 0 0;
+  font-size: 0.875rem;
+}
+
+.skill-summary dt {
+  font-weight: 700;
+}
+
+.skill-summary dd {
+  margin: 4px 0 0;
+  color: var(--color-muted);
+}
+
+/* =========================================================
+   Contact
+   ========================================================= */
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: clamp(32px, 6vw, 72px);
+  border-radius: 32px;
+  background: var(--color-ink);
+  color: var(--color-cream);
+}
+
+.contact-title {
+  font-size: clamp(2.5rem, 7vw, 5.5rem); /* 40px on phones, up to 88px */
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+/* Outlined word on a dark background: same trick as .text-outline,
+   but filled with the card color and outlined in cream */
+.text-outline-light {
+  --o: 1.5px;
+  color: var(--color-ink);
+  text-shadow:
+    calc(var(--o) * -1) calc(var(--o) * -1) 0 var(--color-cream),
+    0 calc(var(--o) * -1) 0 var(--color-cream),
+    var(--o) calc(var(--o) * -1) 0 var(--color-cream),
+    calc(var(--o) * -1) 0 0 var(--color-cream),
+    var(--o) 0 0 var(--color-cream),
+    calc(var(--o) * -1) var(--o) 0 var(--color-cream),
+    0 var(--o) 0 var(--color-cream),
+    var(--o) var(--o) 0 var(--color-cream);
+}
+
+/* Email on the left, buttons on the right (they stack on small screens) */
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.contact-email {
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  word-break: break-all; /* long emails wrap instead of overflowing on phones */
+}
+
+.contact-email:hover {
+  text-decoration-color: var(--color-cream);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Outlined button for dark backgrounds */
+.btn-light {
+  border-color: rgba(245, 240, 232, 0.4);
+  color: var(--color-cream);
+}
+
+.btn-light:hover {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+.site-footer {
+  background: var(--color-sand);
+  border-top: 1px solid var(--color-line);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 24px;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}

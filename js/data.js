@@ -170,3 +170,32 @@ const publications = [
     project: "Dance Learning",
   },
 ];
+
+// Skills: each group becomes one moving row.
+// direction: "left" or "right". color: "dark" or "accent".
+const skills = [
+  {
+    label: "Soft skills",
+    direction: "left",
+    color: "dark",
+    items: [
+      "Problem solving",
+      "Communication",
+      "Teamwork",
+      "Attention to detail",
+      "Adaptability",
+    ],
+  },
+  {
+    label: "Design & UX",
+    direction: "right",
+    color: "accent",
+    items: [
+      "Accessibility",
+      "Wireframing & prototyping",
+      "User flows",
+      "Responsive design",
+      "Design to code",
+    ],
+  },
+];

@@ -256,3 +256,45 @@ document.querySelectorAll(".paper").forEach((card) => {
     toggleSummary(button);
   });
 });
+
+// =========================================================
+// Skills: moving rows + a simple list, from data.js
+// =========================================================
+const skillRows = document.querySelector("#skill-rows");
+const skillSummary = document.querySelector("#skill-summary");
+
+skills.forEach((group) => {
+  // One copy of the words, with a dot between them
+  let words = "";
+  group.items.forEach((item) => {
+    words += `<span class="marquee-word">${item}</span><span class="marquee-dot"></span>`;
+  });
+
+  // The row moves by exactly half its length and starts again.
+  // That's why the words are repeated: the second half looks like the first.
+  const half = words + words;
+
+  skillRows.innerHTML += `
+    <div class="skill-row">
+      <div class="container">
+        <p class="skill-label">${group.label}</p>
+      </div>
+      <div class="marquee marquee-${group.color}" aria-hidden="true">
+        <div class="marquee-track marquee-${group.direction}">${half}${half}</div>
+      </div>
+    </div>
+  `;
+
+  // The simple list under the rows
+  skillSummary.innerHTML += `
+    <div>
+      <dt>${group.label}</dt>
+      <dd>${group.items.join(" · ")}</dd>
+    </div>
+  `;
+});
+
+// =========================================================
+// Footer: always show the current year
+// =========================================================
+document.querySelector("#year").textContent = new Date().getFullYear();
