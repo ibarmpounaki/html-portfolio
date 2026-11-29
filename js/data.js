@@ -142,3 +142,31 @@ const techStack = [
     ],
   },
 ];
+
+// Publications: newest first. Your name is made bold automatically.
+const myName = "I. Barpounaki";
+
+const publications = [
+  {
+    year: "2022",
+    title: "[Paper title]",
+    venue: "[Conference name], [City]",
+    authors: "I. Barmpounaki, [Co-author], [Co-author]",
+    summary:
+      "[A short summary in plain words: the problem, what you built or studied, and what you found.]",
+    paperUrl: "#",
+    doiUrl: "#",
+    project: "Dance Authoring Tool", // "" if the paper is not linked to a project
+  },
+  {
+    year: "2022",
+    title: "[Paper title]",
+    venue: "[Conference name], [City]",
+    authors: "I. Barmpounaki, [Co-author], [Co-author]",
+    summary:
+      "[A short summary in plain words: the problem, what you built or studied, and what you found.]",
+    paperUrl: "#",
+    doiUrl: "#",
+    project: "Dance Learning",
+  },
+];

@@ -828,3 +828,111 @@ button {
   font-size: 0.8125rem;
   color: var(--color-muted);
 }
+
+/* =========================================================
+   Publications
+   ========================================================= */
+.publication-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0;
+  list-style: none;
+}
+
+/* One paper: year | text | buttons */
+.paper {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  gap: 24px;
+  align-items: start;
+  padding: 32px;
+  border-radius: var(--radius);
+  background: var(--color-white);
+}
+
+.paper-year {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-accent);
+}
+
+.paper-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.paper-project {
+  font-size: 0.8125rem;
+  color: var(--color-accent);
+  text-underline-offset: 3px;
+}
+
+.paper-title {
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.paper-meta {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.paper-meta strong {
+  color: var(--color-ink);
+}
+
+/* "Read summary" button: looks like a link */
+.summary-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* The arrow turns upside down when the summary is open */
+.summary-arrow {
+  transition: transform 0.2s ease;
+}
+
+.summary-toggle[aria-expanded="true"] .summary-arrow {
+  transform: rotate(180deg);
+}
+
+.paper-summary {
+  margin-top: 4px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: var(--color-cream);
+  color: var(--color-muted);
+}
+
+.paper-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- Phones: everything in one column ---------- */
+@media (max-width: 760px) {
+  .paper {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 24px;
+  }
+
+  .paper-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}

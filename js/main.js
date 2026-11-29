@@ -183,3 +183,65 @@ techStack.forEach((group) => {
     </div>
   `;
 });
+
+// =========================================================
+// Publications: one card per paper, from data.js
+// =========================================================
+const publicationList = document.querySelector("#publication-list");
+
+publications.forEach((paper, index) => {
+  // Make your name bold in the list of authors
+  const authors = paper.authors.replace(myName, `<strong>${myName}</strong>`);
+
+  // Only show the project link if the paper has a project
+  const projectLink = paper.project
+    ? `<a class="paper-project" href="#projects">See the project: ${paper.project}</a>`
+    : "";
+
+  publicationList.innerHTML += `
+    <li class="paper">
+      <p class="paper-year">${paper.year}</p>
+
+      <div class="paper-info">
+        ${projectLink}
+        <h3 class="paper-title">${paper.title}</h3>
+        <p class="paper-meta">${paper.venue}</p>
+        <p class="paper-meta">${authors}</p>
+
+        <button class="summary-toggle" type="button" aria-expanded="false" aria-controls="summary-${index}">
+          <span class="summary-label">Read summary</span>
+          <span class="summary-arrow" aria-hidden="true">▾</span>
+        </button>
+
+        <div class="paper-summary" id="summary-${index}" hidden>
+          <p>${paper.summary}</p>
+        </div>
+      </div>
+
+      <div class="paper-actions">
+        <a class="btn btn-accent" href="${paper.paperUrl}" target="_blank" rel="noopener">
+          Read the paper<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+        <a class="btn btn-outline" href="${paper.doiUrl}" target="_blank" rel="noopener">
+          DOI<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </div>
+    </li>
+  `;
+});
+
+// Open and close the summaries
+document.querySelectorAll(".summary-toggle").forEach((button) => {
+  button.addEventListener("click", () => {
+    const summary = document.getElementById(
+      button.getAttribute("aria-controls"),
+    );
+    const isOpen = button.getAttribute("aria-expanded") === "true";
+
+    summary.hidden = isOpen; // hide if open, show if closed
+    button.setAttribute("aria-expanded", !isOpen);
+    button.querySelector(".summary-label").textContent = isOpen
+      ? "Read summary"
+      : "Hide summary";
+  });
+});
