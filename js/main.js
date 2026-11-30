@@ -361,3 +361,39 @@ const sectionObserver = new IntersectionObserver(
 document.querySelectorAll("main section").forEach((section) => {
   sectionObserver.observe(section);
 });
+// =========================================================
+// CV buttons: always download the PDF instead of opening it
+// =========================================================
+// Some browsers (like Safari) open PDFs even with the "download" attribute.
+// So we fetch the file ourselves and save it with a temporary link.
+document.querySelectorAll("a[download]").forEach((link) => {
+  link.addEventListener("click", async (event) => {
+    event.preventDefault(); // stop the normal "open the PDF"
+
+    try {
+      const response = await fetch(link.href);
+      if (!response.ok) throw new Error("CV file not found");
+
+      const pdf = await response.blob();
+
+      // Label the data as a "general file" instead of a PDF,
+      // so Safari saves it instead of showing it
+      const file = new Blob([pdf], { type: "application/octet-stream" });
+      const fileUrl = URL.createObjectURL(file);
+
+      const tempLink = document.createElement("a");
+      tempLink.href = fileUrl;
+      tempLink.download = link.getAttribute("download");
+      document.body.appendChild(tempLink);
+      tempLink.click(); // starts the download
+      tempLink.remove();
+
+      // Free the memory a bit later (Safari needs a moment to start the download)
+      setTimeout(() => URL.revokeObjectURL(fileUrl), 2000);
+    } catch (error) {
+      // If anything goes wrong (for example opening the page as a file),
+      // fall back to opening the PDF in a new tab
+      window.open(link.href, "_blank");
+    }
+  });
+});
