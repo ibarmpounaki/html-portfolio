@@ -428,8 +428,12 @@ function openVideo(url, title) {
   if (youTubeId) {
     // YouTube video
     videoFrame.innerHTML = `
-      <iframe src="https://www.youtube-nocookie.com/embed/${youTubeId}?autoplay=1&rel=0"
-              title="${title} video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+           <iframe src="https://www.youtube-nocookie.com/embed/${youTubeId}?autoplay=1&rel=0"
+              title="${title} video"
+              allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen></iframe>`;
+    // referrerpolicy: YouTube needs to know which website is playing the video, or it shows "Error 153"
   } else {
     // autofocus: keyboard users land on the video, so Space plays and pauses it
     videoFrame.innerHTML = `<video src="${url}" controls autoplay playsinline autofocus></video>`;

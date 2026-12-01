@@ -20,7 +20,7 @@ const projects = [
     image: "assets/images/dance-authoring-tool.png",
     imageAlt: "Dance Authoring Tool on a big screen and a tablet",
     linkText: "Watch video",
-    linkUrl: "assets/videos/danceAuthoringTool.mp4",
+    linkUrl: "https://youtu.be/EuGHIRi72p8",
     isVideo: true,
   },
   {
@@ -32,7 +32,7 @@ const projects = [
     image: "assets/images/dance-learning.png",
     imageAlt: "Dance Learning on two screens and a tablet",
     linkText: "Watch video",
-    linkUrl: "assets/videos/theDancesOfAnogeia.mp4",
+    linkUrl: "https://youtu.be/pI_zq-Y8088",
     isVideo: true,
   },
 ];
