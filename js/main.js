@@ -110,6 +110,20 @@ const projectList = document.querySelector("#project-list");
 const playIcon = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg>`;
 
 projects.forEach((project) => {
+  // Video projects get a button that opens the video on this page.
+  // Other projects get a normal link that opens in a new tab.
+  const projectLink = project.isVideo
+    ? `<button class="btn btn-accent project-link js-open-video" type="button"
+               data-video="${project.linkUrl}" data-title="${project.title}">
+         ${playIcon}
+         ${project.linkText}
+         <span class="visually-hidden">: ${project.title}</span>
+       </button>`
+    : `<a class="btn btn-accent project-link" href="${project.linkUrl}" target="_blank" rel="noopener">
+         ${project.linkText}
+         <span class="visually-hidden">: ${project.title} (opens in a new tab)</span>
+       </a>`;
+
   projectList.innerHTML += `
     <article class="project">
       <div class="project-image">
@@ -123,11 +137,7 @@ projects.forEach((project) => {
         <p class="project-tech">${project.tech}</p>
         <p class="project-description">${project.description}</p>
 
-        <a class="btn btn-accent project-link" href="${project.linkUrl}" target="_blank" rel="noopener">
-          ${project.isVideo ? playIcon : ""}
-          ${project.linkText}
-          <span class="visually-hidden">: ${project.title} (opens in a new tab)</span>
-        </a>
+        ${projectLink}
       </div>
     </article>
   `;
@@ -395,5 +405,59 @@ document.querySelectorAll("a[download]").forEach((link) => {
       // fall back to opening the PDF in a new tab
       window.open(link.href, "_blank");
     }
+  });
+});
+
+// =========================================================
+// Video window: plays a project's video on top of the page
+// =========================================================
+const videoModal = document.querySelector("#video-modal");
+const videoFrame = document.querySelector("#video-frame");
+
+// Finds the video id in a YouTube link (returns null for other links)
+function getYouTubeId(url) {
+  const match = url.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
+  return match ? match[1] : null;
+}
+
+function openVideo(url, title) {
+  // Name the window for screen readers, e.g. "Dance Authoring Tool video"
+  videoModal.setAttribute("aria-label", title + " video");
+  const youTubeId = getYouTubeId(url);
+
+  if (youTubeId) {
+    // YouTube video
+    videoFrame.innerHTML = `
+      <iframe src="https://www.youtube-nocookie.com/embed/${youTubeId}?autoplay=1&rel=0"
+              title="${title} video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  } else {
+    // autofocus: keyboard users land on the video, so Space plays and pauses it
+    videoFrame.innerHTML = `<video src="${url}" controls autoplay playsinline autofocus></video>`;
+  }
+
+  videoModal.showModal(); // opens the window, Escape closes it
+  document.body.classList.add("no-scroll"); // stop the page behind from scrolling
+}
+
+// When the window closes: remove the video so it stops playing
+videoModal.addEventListener("close", () => {
+  videoFrame.innerHTML = "";
+  document.body.classList.remove("no-scroll");
+});
+
+// Close button
+document.querySelector("#video-close").addEventListener("click", () => {
+  videoModal.close();
+});
+
+// Clicking the dark area around the video also closes it
+videoModal.addEventListener("click", (event) => {
+  if (event.target === videoModal) videoModal.close();
+});
+
+// The "Watch video" buttons
+document.querySelectorAll(".js-open-video").forEach((button) => {
+  button.addEventListener("click", () => {
+    openVideo(button.dataset.video, button.dataset.title);
   });
 });

@@ -264,6 +264,15 @@
         <p>Designed &amp; built by me</p>
       </div>
     </footer>
+    <!-- Video window (opened by the "Watch video" buttons).
+       Close it by clicking outside the video or pressing Escape. -->
+    <dialog class="video-modal" id="video-modal" aria-label="Project video">
+      <!-- Hidden close button: only appears for keyboard users (Tab) -->
+      <button class="video-close" id="video-close" type="button">
+        Close video
+      </button>
+      <div class="video-frame" id="video-frame"></div>
+    </dialog>
     <script src="js/data.js"></script>
     <script src="js/main.js"></script>
   </body>

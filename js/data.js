@@ -8,7 +8,7 @@ const projects = [
     image: "assets/images/mood-tracker.png",
     imageAlt: "Mood Tracker on a laptop, tablet and phone",
     linkText: "Check it out",
-    linkUrl: "#",
+    linkUrl: "https://mood-tracker-p7x7.onrender.com/login",
     isVideo: false,
   },
   {
@@ -20,19 +20,19 @@ const projects = [
     image: "assets/images/dance-authoring-tool.png",
     imageAlt: "Dance Authoring Tool on a big screen and a tablet",
     linkText: "Watch video",
-    linkUrl: "#",
+    linkUrl: "assets/videos/danceAuthoringTool.mp4",
     isVideo: true,
   },
   {
     type: "Standalone App",
-    title: "Dance Learning",
+    title: "The Dances of Anogeia",
     tech: "EJS, HTML, CSS, Node.js",
     description:
       "[Two sentences: what the app does, who it is for and your role in it.]",
     image: "assets/images/dance-learning.png",
     imageAlt: "Dance Learning on two screens and a tablet",
     linkText: "Watch video",
-    linkUrl: "#",
+    linkUrl: "assets/videos/theDancesOfAnogeia.mp4",
     isVideo: true,
   },
 ];
