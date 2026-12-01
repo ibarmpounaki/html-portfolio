@@ -4,7 +4,7 @@ const projects = [
     title: "Mood Tracker",
     tech: "EJS, HTML, CSS, Node.js",
     description:
-      "[Two sentences: what the app does, who it is for and your role in it.]",
+      "A personal web app for logging your mood three times a day, with colors, notes and habit tags, to see how your habits affect how you feel. I'm designing and building it end to end.",
     image: "assets/images/mood-tracker.png",
     imageAlt: "Mood Tracker on a laptop, tablet and phone",
     linkText: "Check it out",
@@ -14,9 +14,9 @@ const projects = [
   {
     type: "Standalone App",
     title: "Dance Authoring Tool",
-    tech: "EJS, HTML, CSS, Node.js",
+    tech: "C#, Unity, Neo4j",
     description:
-      "[Two sentences: what the tool does, who it is for and your role in it.]",
+      "A reusable tool for researchers to edit motion-capture dance recordings on a keyframe timeline. I built it in Unity and C# and designed its Neo4j data model with 15 annotation types.",
     image: "assets/images/dance-authoring-tool.png",
     imageAlt: "Dance Authoring Tool on a big screen and a tablet",
     linkText: "Watch video",
@@ -26,9 +26,9 @@ const projects = [
   {
     type: "Standalone App",
     title: "The Dances of Anogeia",
-    tech: "EJS, HTML, CSS, Node.js",
+    tech: "C#, Unity, MQTT, MinIO",
     description:
-      "[Two sentences: what the app does, who it is for and your role in it.]",
+      "A gamified museum installation that teaches traditional dances with real-time feedback, used by 5,000+ visitors. I designed and built its bilingual, accessible interface in Unity.",
     image: "assets/images/dance-learning.png",
     imageAlt: "Dance Learning on two screens and a tablet",
     linkText: "Watch video",
@@ -38,8 +38,7 @@ const projects = [
 ];
 
 const aboutText =
-  "[Three or four sentences about you: who you are, how you got into design and code, " +
-  "what you enjoy building and what you are looking for next.]";
+  "It started with fixing my family's Wi-Fi. It turned into a love for building things people actually enjoy using. I studied Computer Science at the University of Crete, fell for Human-Computer Interaction, and went on to build Angular apps at FORTH and a museum installation that taught traditional Cretan dances to 5,000+ visitors. Now I'm looking for a team where I can build products people rely on every day.";
 
 // Career timeline: oldest first. Exactly 3 stations fit the curvy line.
 const timeline = [
@@ -148,26 +147,31 @@ const myName = "I. Barpounaki";
 
 const publications = [
   {
-    year: "2022",
-    title: "[Paper title]",
-    venue: "[Conference name], [City]",
-    authors: "I. Barmpounaki, [Co-author], [Co-author]",
+    year: "2025",
+    title:
+      "CretaDance: A methodology for preserving Cretan folk dances through digitization and semantic annotation",
+    venue:
+      "PETRA '25, 18th ACM International Conference on PErvasive Technologies Related to Assistive Environments, Corfu, Greece",
+    authors:
+      "I. Barmpounaki, E. Zidianakis, E. Kontaki, M. Chnaraki, A. Xhako, C. Stephanidis",
     summary:
-      "[A short summary in plain words: the problem, what you built or studied, and what you found.]",
-    paperUrl: "#",
-    doiUrl: "#",
+      "Dance is an art form. It is not only a cultural heritage, but also a medium for cultural dissemination. Dance plays a crucial role in shaping and expressing cultural identity. It serves as a powerful medium for communities to share their beliefs, values, and traditions through movement and rhythm. In accordance with UNESCO, cultural heritage encompasses not only physical monuments but also living traditions. As American dancer, director, choreographer, and activist Alvin Ailey noted, “Dance is for everybody. I believe that dance came from the people and that it should always be delivered back to the people”. This statement highlights the significance of dance and emphasizes the need of safeguarding it across generations. However, as years go by, the preservation of folk dances faces important challenges, as some of their elements fade away. This paper introduces CretaDance: A methodology for preserving Cretan folk dances through digitization and semantic annotation. It primarily features a dance authoring tool designed to facilitate the analysis and documentation of various dance forms, with a specific focus on Cretan folk dances. The process involves the use of motion capture technology, by utilizing a specialized suit and gloves to record the dancer's movements. A customized dance ontology serves as a structured reference framework, enabling dance professionals and ethnomusicologists to semantically annotate both the overall dance and its individual steps. Users are capable of modifying the position and rotation of animated joints to fix misalignments caused by motion capture noise, ensuring smooth animated transitions. Annotations, videos and animations are stored, facilitating the transmission and safeguarding folk dances, and thus the preservation of cultural heritage. By combining textual descriptions and visual representations of traditional dances, the tool makes them available to be studied, learned and passed down to future generations.",
+    paperUrl: "https://dl.acm.org/doi/10.1145/3733155.3733219",
+    doiUrl: "https://doi.org/10.1145/3733155.3733219",
     project: "Dance Authoring Tool", // "" if the paper is not linked to a project
   },
   {
     year: "2022",
-    title: "[Paper title]",
-    venue: "[Conference name], [City]",
-    authors: "I. Barmpounaki, [Co-author], [Co-author]",
+    title: "Web-Based Authoring Tool for Virtual Exhibitions",
+    venue:
+      "HCI International 2022, Late Breaking Posters (CCIS vol. 1654), Virtual",
+    authors:
+      "E. Zidianakis, N. Partarakis, E. Kontaki, S. Kopidaki, A. Xhako, Z. Pervolarakis, A. Agapakis, M. Foukarakis, S. Ntoa, I. Barbounaki, E. Ntafotis, A. Ntagianta, C. Stephanidis",
     summary:
-      "[A short summary in plain words: the problem, what you built or studied, and what you found.]",
-    paperUrl: "#",
-    doiUrl: "#",
-    project: "Dance Learning",
+      "This work presents a web-based authoring tool that enables museum curators and individuals to make digital collections of exhibits accessible and explorable via the Web. It allows users to create interactive and immersive virtual 3D/VR exhibitions using a unified collaborative authoring environment based on a Human-Centered Design approach with the active participation of museum curators and end-users. Main contributions are pertinent to the fields of (a) user-designed dynamic virtual exhibitions, (b) exhibition tours, (c) visualization in web-based 3D/VR technologies, and (d) immersive navigation and interaction.",
+    paperUrl: "https://link.springer.com/chapter/10.1007/978-3-031-19679-9_48",
+    doiUrl: "https://doi.org/10.1007/978-3-031-19679-9_48",
+    project: "",
   },
 ];
 

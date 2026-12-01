@@ -1,0 +1,30 @@
+# ============================================
+# .gitignore
+# Files and folders Git should NOT track or push.
+# ============================================
+
+# ----- Big files -----
+# GitHub refuses any file over 100 MB, and big files make the site slow.
+# Upload videos to YouTube (unlisted) and use the link in data.js instead.
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+
+# Raw design and export files (keep these on your computer only)
+*.fig
+*.psd
+*.zip
+
+# ----- System files -----
+# Created automatically by macOS and Windows
+.DS_Store
+Thumbs.db
+
+# ----- Editor settings -----
+.vscode/
+.idea/
+
+# ----- Dependencies (if you ever use npm) -----
+node_modules/

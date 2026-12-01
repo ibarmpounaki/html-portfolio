@@ -490,7 +490,7 @@ button {
 /* One project: image on one side, text on the other */
 .project {
   display: flex;
-  align-items: center;
+  align-items: flex-start; /* text starts at the top, level with the top of the image */
   gap: 48px;
   border-bottom: 1px solid var(--color-line); /* the line under each project */
 }
@@ -501,7 +501,7 @@ button {
 }
 
 .project-image {
-  flex: 3; /* the image takes more space than the text */
+  flex: 2; /* the image takes more space than the text */
   align-self: flex-end; /* the image sits on the line */
   display: flex;
   align-items: flex-end;
@@ -523,7 +523,8 @@ button {
 }
 
 .project-info {
-  flex: 2;
+  flex: 1; /* the text takes about one third */
+  min-width: 300px; /* but never gets too narrow to read */
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -555,6 +556,7 @@ button {
 .project-description {
   max-width: 420px;
   margin-block: 6px 12px;
+  font-size: 0.9375rem; /* slightly smaller than body text */
   color: var(--color-muted);
 }
 
@@ -586,7 +588,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-width: 760px;
+  /* max-width: 760px; */
   margin-bottom: 64px;
 }
 
