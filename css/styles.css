@@ -30,6 +30,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 50px; /* menu links stop below the sticky header (76px tall), not under it */
 }
 
 body {
@@ -609,7 +610,7 @@ button {
 
 .timeline-list {
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse; /* newest role on top (the list in the HTML goes oldest → newest) */
   gap: 36px;
   margin: 0;
   padding: 0 0 0 28px;
