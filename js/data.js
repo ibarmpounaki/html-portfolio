@@ -1,29 +1,5 @@
 const projects = [
   {
-    type: "Web App",
-    title: "Mood Tracker",
-    tech: "EJS, HTML, CSS, Node.js",
-    description:
-      "A personal web app for logging your mood three times a day, with colors, notes and habit tags, to see how your habits affect how you feel. I'm designing and building it end to end.",
-    image: "assets/images/mood-tracker.png",
-    imageAlt: "Mood Tracker on a laptop, tablet and phone",
-    linkText: "Check it out",
-    linkUrl: "https://mood-tracker-p7x7.onrender.com/login",
-    isVideo: false,
-  },
-  {
-    type: "Standalone App",
-    title: "Dance Authoring Tool",
-    tech: "C#, Unity, Neo4j",
-    description:
-      "A reusable tool for researchers to edit motion-capture dance recordings on a keyframe timeline. I built it in Unity and C# and designed its Neo4j data model with 15 annotation types.",
-    image: "assets/images/dance-authoring-tool.png",
-    imageAlt: "Dance Authoring Tool on a big screen and a tablet",
-    linkText: "Watch video",
-    linkUrl: "https://youtu.be/EuGHIRi72p8",
-    isVideo: true,
-  },
-  {
     type: "Standalone App",
     title: "The Dances of Anogeia",
     tech: "C#, Unity, MQTT, MinIO",
@@ -35,6 +11,30 @@ const projects = [
     linkUrl: "https://youtu.be/pI_zq-Y8088",
     isVideo: true,
   },
+  {
+    type: "Web App",
+    title: "Mood Tracker",
+    tech: "JavaScript, Node.js, Express, PostgreSQL, EJS, HTML, CSS",
+    description:
+      "A personal web app for logging your mood three times a day, with colors, notes and habit tags, to see how your habits affect how you feel. I'm designing and building it end to end.",
+    image: "assets/images/mood-tracker.png",
+    imageAlt: "Mood Tracker on a laptop, tablet and phone",
+    linkText: "Check it out",
+    linkUrl: "https://mood-tracker-p7x7.onrender.com/login",
+    isVideo: false,
+  },
+  {
+    type: "Standalone App",
+    title: "MotionC-Capture Authoring Tool",
+    tech: "C#, Unity, Neo4j",
+    description:
+      "A reusable tool for researchers to edit motion-capture dance recordings on a keyframe timeline. I built it in Unity and C# and designed its Neo4j data model with 15 annotation types.",
+    image: "assets/images/dance-authoring-tool.png",
+    imageAlt: "Dance Authoring Tool on a big screen and a tablet",
+    linkText: "Watch video",
+    linkUrl: "https://youtu.be/EuGHIRi72p8",
+    isVideo: true,
+  },
 ];
 
 const aboutText =
@@ -44,23 +44,23 @@ const aboutText =
 const timeline = [
   {
     years: "2019 – 2021",
-    role: "Software Developer",
-    place: "Foundation of Research and Development",
+    role: "Software Developer (Scholarship)",
+    place: "HCI Lab, Institute of Computer Science, FORTH",
     description:
-      "[Short line about what you did and the impact you had in this role.]",
+      "Where it all started: building Angular features for 3D/VR museum exhibitions.",
   },
   {
-    years: "2019 – 2021",
-    role: "Software Developer",
-    place: "Foundation of Research and Development",
+    years: "2022 – 2024",
+    role: "Research & Teaching Assistant",
+    place: "HCI Lab, Institute of Computer Science, FORTH",
     description:
-      "[Short line about what you did and the impact you had in this role.]",
+      "Turned dance into data, and taught 200+ students along the way.",
   },
   {
-    years: "2021 – Present",
-    role: "Freelancing",
-    place: "Software & UI/UX design",
-    description: "[Short line about what you do now.]",
+    years: "2024 – 2026",
+    role: "Software Engineer (Frontend & UI/UX)",
+    place: "HCI Lab, Institute of Computer Science, FORTH",
+    description: "Got 10,000+ people dancing, with a screen and some code.",
   },
 ];
 
