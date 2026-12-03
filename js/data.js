@@ -38,7 +38,7 @@ const projects = [
 ];
 
 const aboutText =
-  "It started with fixing my family's Wi-Fi. It turned into a love for building things people actually enjoy using. I studied Computer Science at the University of Crete, fell for Human-Computer Interaction, and went on to build Angular apps at FORTH and a museum installation that taught traditional Cretan dances to 10,000+ visitors. Now I'm looking for a team where I can build products people rely on every day.";
+  "It started with fixing my family's Wi-Fi. It turned into a love for building things people actually enjoy using. I earned my BSc and MSc in Computer Science at the University of Crete, fell for Human-Computer Interaction, and went on to build Angular apps at FORTH and a museum installation that taught traditional Cretan dances to 10,000+ visitors. Now I'm looking for a team where I can build products people rely on every day.";
 
 // Career timeline: oldest first. Exactly 3 stations fit the curvy line.
 const timeline = [
