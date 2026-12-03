@@ -47,8 +47,6 @@ portfolio/
     └── cv/           # CV (PDF)
 ```
 
-All content lives in `js/data.js`, so updating the site means editing one file, not the HTML.
-
 ## Contact
 
 - **Email:** ibarmpounaki@gmail.com
