@@ -4,7 +4,7 @@ const projects = [
     title: "The Dances of Anogeia",
     tech: "C#, Unity, MQTT, MinIO",
     description:
-      "A gamified museum installation that teaches traditional dances with real-time feedback, used by 5,000+ visitors. I designed and built its bilingual, accessible interface in Unity.",
+      "A gamified museum installation that teaches traditional dances with real-time feedback, used by 10,000+ visitors. I designed and built its bilingual, accessible interface in Unity.",
     image: "assets/images/dance-learning.png",
     imageAlt: "Dance Learning on two screens and a tablet",
     linkText: "Watch video",
