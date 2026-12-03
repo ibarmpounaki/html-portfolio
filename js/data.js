@@ -38,28 +38,28 @@ const projects = [
 ];
 
 const aboutText =
-  "It started with fixing my family's Wi-Fi. It turned into a love for building things people actually enjoy using. I studied Computer Science at the University of Crete, fell for Human-Computer Interaction, and went on to build Angular apps at FORTH and a museum installation that taught traditional Cretan dances to 5,000+ visitors. Now I'm looking for a team where I can build products people rely on every day.";
+  "It started with fixing my family's Wi-Fi. It turned into a love for building things people actually enjoy using. I studied Computer Science at the University of Crete, fell for Human-Computer Interaction, and went on to build Angular apps at FORTH and a museum installation that taught traditional Cretan dances to 10,000+ visitors. Now I'm looking for a team where I can build products people rely on every day.";
 
 // Career timeline: oldest first. Exactly 3 stations fit the curvy line.
 const timeline = [
   {
-    years: "2019 – 2021",
+    years: "2019 – 2022",
     role: "Software Developer (Scholarship)",
-    place: "HCI Lab, Institute of Computer Science, FORTH",
+    place: "HCI Lab · FORTH",
     description:
       "Where it all started: building Angular features for 3D/VR museum exhibitions.",
   },
   {
     years: "2022 – 2024",
     role: "Research & Teaching Assistant",
-    place: "HCI Lab, Institute of Computer Science, FORTH",
+    place: "HCI Lab · FORTH",
     description:
       "Turned dance into data, and taught 200+ students along the way.",
   },
   {
     years: "2024 – 2026",
     role: "Software Engineer (Frontend & UI/UX)",
-    place: "HCI Lab, Institute of Computer Science, FORTH",
+    place: "HCI Lab · FORTH",
     description: "Got 10,000+ people dancing, with a screen and some code.",
   },
 ];

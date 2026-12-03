@@ -653,14 +653,18 @@ button {
 }
 
 .station-place {
-  font-size: 0.875rem;
+  font-size: 0.6875rem; /* 11px: a small, quiet label */
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--color-muted);
 }
 
 .station-description {
-  margin-top: 6px;
+  margin-top: 10px;
   font-size: 0.875rem;
-  color: var(--color-muted);
+  line-height: 1.5;
+  color: var(--color-ink); /* darker than the place: this is the line to read */
 }
 
 /* ---------- Timeline: bigger screens (the curvy line) ---------- */
@@ -669,6 +673,7 @@ button {
   .timeline {
     position: relative;
     aspect-ratio: 960 / 420;
+    margin-top: 120px;
   }
 
   .timeline-line {

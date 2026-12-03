@@ -22,7 +22,6 @@ My personal portfolio website, designed in Figma and built with plain **HTML, CS
 - ARIA attributes on the menu, summaries and video window
 - Respects `prefers-reduced-motion` (animations turn off)
 - Mobile-first layout with CSS Grid, Flexbox and `clamp()`
-- Tap targets of at least 44px
 
 ## Built with
 
