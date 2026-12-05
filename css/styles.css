@@ -264,15 +264,14 @@ button {
   }
 
   /* When the menu is open, the two lines become an X */
-  .menu-toggle[aria-expanded="true"] span:first-child {
+  .menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-of-type(2) {
     transform: translateY(4px) rotate(45deg);
   }
 
-  .menu-toggle[aria-expanded="true"] span:last-child {
+  .menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-of-type(3) {
     transform: translateY(-4px) rotate(-45deg);
   }
 
-  /* The menu is hidden until the button is pressed */
   .site-nav {
     display: none;
   }
