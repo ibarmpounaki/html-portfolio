@@ -25,7 +25,7 @@ const projects = [
   },
   {
     type: "Standalone App",
-    title: "MotionC-Capture Authoring Tool",
+    title: "Motion-Capture Authoring Tool",
     tech: "C#, Unity, Neo4j",
     description:
       "A reusable tool for researchers to edit motion-capture dance recordings on a keyframe timeline. I built it in Unity and C# and designed its Neo4j data model with 15 annotation types.",
